@@ -16,6 +16,9 @@ The banner keeps that corner empty.
 Iron Palm
 
 ## Username (pick the first one that is free)
+Chosen: **@Ironpalm_AI** (https://x.com/Ironpalm_AI)
+
+Other ideas:
 1. @ironpalmxyz
 2. @ironpalm_ai
 3. @ironpalmgate

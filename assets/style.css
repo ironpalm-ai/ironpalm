@@ -479,3 +479,12 @@ legend,.hint,.cap small,.score span{color:#8a8f99}
   .pform .cta{height:calc(var(--u)*36);font-size:calc(var(--u)*11)}
   .pmsg{font-size:calc(var(--u)*10)}
 }
+/* X (Twitter) links */
+.links a.xl{display:grid;place-items:center}
+.links a.xl svg{width:calc(var(--u)*6.4);height:calc(var(--u)*6.4)}
+.xfoot{display:flex;align-items:center;gap:calc(var(--u)*3);font:400 calc(var(--u)*5.4) var(--mono);color:#e8eaee;white-space:nowrap;transition:color .3s var(--ease)}
+.xfoot svg{width:calc(var(--u)*6);height:calc(var(--u)*6)}
+.xfoot:hover{color:#fff}
+.pdm{font:400 calc(var(--u)*4.8) var(--mono);color:rgba(255,255,255,.75)}
+.pdm a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.xfoot{font-size:calc(var(--u)*9)}.xfoot svg{width:calc(var(--u)*10);height:calc(var(--u)*10)}.pdm{font-size:calc(var(--u)*9)}.foot{flex-wrap:wrap}}
