@@ -42,3 +42,7 @@ Shorter alternative:
 > • a hash-chained logbook, anchored on-chain so nobody can rewrite it
 >
 > ironpalm.xyz
+
+## Token (branding only, no token in the code yet)
+- Name: Iron Palm AI
+- Ticker: $IPALM
