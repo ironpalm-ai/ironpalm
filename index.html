@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lutine · A tighten-only gate for AI agents in production</title>
+<meta name="description" content="Lutine puts a gate in front of every AI agent that touches production. During a freeze its rules can only tighten, every command lands in a hash-chained logbook, and cover from a licensed insurer pays for what still gets through.">
+<meta name="theme-color" content="#3b7f8f">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page rails">
+
+<!-- ================= HERO ================= -->
+<header class="hero intro" id="hero">
+  <canvas id="heroCv" aria-hidden="true"></canvas>
+  <div class="hl h1l"></div><div class="hl h2l"></div>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#hero" aria-label="Lutine home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c-1.2 0-2 .8-2 1.8v.6c-4.3 1-7 4.7-7 9.6v5l-2.2 3h22.4l-2.2-3v-5c0-4.9-2.7-8.6-7-9.6v-.6c0-1-.8-1.8-2-1.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12.6 26.3a3.5 3.5 0 0 0 6.8 0" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 18.5c2.4-1.4 4.6-1.4 7 0s4.6 1.4 7 0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span>Lutine</span>
+    </a>
+    <span class="pill">Pre-launch</span>
+    <div class="links"><a href="#how">How it works</a><a href="#try">Try the gate</a><a href="#cover">Cover</a><a href="#claims">Claims</a><a href="#faq">FAQ</a></div>
+    <a class="nbtn l" href="#try">Try the gate</a>
+    <a class="nbtn d" href="#partner">Design partner</a>
+  </nav>
+  <div class="bar">
+    <span class="new">New</span>
+    <span class="bt1">Looking for teams that let agents touch production</span>
+    <span class="vdiv"></span>
+    <div class="marq" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+  </div>
+  <h1 class="h"><span>Agents at the helm.</span><span>Rules on the shore.</span><span class="dim">Cover in the hold.</span></h1>
+  <a class="cta l" href="#try">Try the gate</a>
+  <a class="cta d" href="#how">How it works</a>
+</header>
+
+<!-- ================= THREE CARDS ================= -->
+<section class="s2">
+  <div class="head2">
+    <h2><span>The gate an agent</span><span>can't talk its</span><span>way past</span></h2>
+    <p>Agents now hold the same keys as your engineers: <code>kubectl</code>, <code>terraform</code>, the production database. Usually the only thing between a confused agent and <code>terraform destroy</code> is a line in a prompt. Lutine sits outside the agent's session. It checks every command against a sealed slip, refuses anything it doesn't recognise, and during a freeze its rules can only tighten.</p>
+  </div>
+  <div class="cards">
+    <article class="card c1">
+      <canvas data-vid="assets/c1" aria-hidden="true"></canvas>
+      <div class="ui slipui" aria-hidden="true">
+        <div class="sh"><b>Slip · agent-ops</b><span class="st"><i class="d">Draft</i><i class="s">Sealed</i></span></div>
+        <div class="rw"><span>Read</span><i class="tg on"></i></div>
+        <div class="rw"><span>Write</span><i class="tg on"></i></div>
+        <div class="rw"><span>Shell</span><i class="tg"></i></div>
+        <div class="rw"><span>Protected</span><span class="mono">prod, payments</span></div>
+        <div class="sealrow"><span class="sbtn">Seal the slip</span><span class="wax">3679</span></div>
+        <div class="pcur"><svg viewBox="0 0 16 16"><path d="M2 1l11 7-5 1-2 5z" fill="#111" stroke="#fff" stroke-width="1"/></svg><span class="who">You</span></div>
+      </div>
+      <h3 class="ct">Sealed slip</h3>
+      <p class="cd">What an agent may run, written once and sealed with a SHA-256 hash.</p>
+    </article>
+    <article class="card c2">
+      <canvas data-vid="assets/c2" aria-hidden="true"></canvas>
+      <div class="ui coneui" aria-hidden="true">
+        <div class="sh"><b>Storm cone</b><span class="fz"><svg viewBox="0 0 12 12"><path d="M6 1.5 10.5 10h-9Z"/></svg>Freeze to 18:00</span></div>
+        <div class="ask a1"><span class="mono">owner</span> tries to unprotect <b>prod</b></div>
+        <div class="verdict v1">Refused · the slip can only tighten</div>
+        <div class="ask a2"><span class="mono">agent-ops</span> runs <b class="mono">get pods</b></div>
+        <div class="verdict ok v2">Allowed · read only</div>
+      </div>
+      <h3 class="ct">Storm cone</h3>
+      <p class="cd">A freeze that nothing inside the agent can lift or loosen.</p>
+    </article>
+    <article class="card c3">
+      <canvas data-vid="assets/c3" aria-hidden="true"></canvas>
+      <div class="ui logui" aria-hidden="true">
+        <div class="sh"><b>Logbook</b><span class="k">hash-chained</span></div>
+        <ol>
+          <li><span>get pods -n prod</span><em class="g">allowed</em></li>
+          <li><span>plan env=prod</span><em class="g">allowed</em></li>
+          <li><span>storm cone up</span><em class="y">freeze</em></li>
+          <li><span>delete deploy api</span><em class="r">refused</em></li>
+          <li><span>freeze ended</span><em class="y">freeze</em></li>
+        </ol>
+        <div class="vf">✓ Chain verified, 5 of 5</div>
+      </div>
+      <h3 class="ct">Logbook</h3>
+      <p class="cd">Every line carries the hash of the one before, so edits show.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= HOW (tabs) ================= -->
+<section class="feat" id="how">
+  <div class="fcol">
+    <div class="tabs" role="tablist" aria-label="How Lutine works">
+      <span class="slab" aria-hidden="true"></span>
+      <button class="tab on" role="tab" aria-selected="true" data-i="0">Slip<span class="prog"><i></i></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-i="1">Cone<span class="prog"><i></i></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-i="2">Logbook<span class="prog"><i></i></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-i="3">Cover<span class="prog"><i></i></span></button>
+    </div>
+    <h2 class="fh swap" id="fh"></h2>
+    <p class="fp swap" id="fp"></p>
+    <div class="items">
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg><b>Default deny</b><span>Commands it doesn't know are refused.</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 20 18H4Z"/><path d="M12 18v3"/></svg><b>Tighten-only freeze</b><span>Rules can be added, never relaxed.</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="6" rx="1"/><rect x="4" y="15" width="16" height="6" rx="1"/><path d="M9 9v6"/></svg><b>Hash-chained log</b><span>Anyone with the log can recheck it.</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l3 3v15H6Z"/><path d="M9 11h6M9 15h6"/></svg><b>MCP proxy <em class="soon">planned</em></b><span>Agents will keep working the same way.</span></div>
+    </div>
+  </div>
+  <div class="fimg">
+    <canvas id="featCv" aria-hidden="true"></canvas>
+    <div class="glass"><div class="gch swap" id="fglass"></div></div>
+  </div>
+</section>
+
+<!-- ================= TRY ================= -->
+<section class="trysec" id="try">
+  <div class="head2">
+    <h2><span>Try the gate</span></h2>
+    <p>This is the real rule engine, running in your browser. Change the slip, seal it, hoist the storm cone and send commands as <code>agent-ops</code>. Nothing leaves this page.</p>
+  </div>
+  <div class="stage">
+    <canvas id="tryCv" aria-hidden="true"></canvas>
+    <div class="win slip" id="slip">
+      <div class="wh"><b>Slip for <span class="mono">agent-ops</span></b><span id="slipState" class="state"></span></div>
+      <fieldset><legend>Capabilities</legend><div id="caps" class="caps"></div></fieldset>
+      <fieldset><legend>Protected namespaces</legend><div id="nss" class="nss"></div></fieldset>
+      <fieldset><legend>Largest scale-down in a protected namespace</legend>
+        <div class="lever"><input type="range" id="scaleDown" min="0" max="100" step="25" aria-describedby="scaleOut"><output id="scaleOut"></output></div>
+      </fieldset>
+      <div class="slip-foot">
+        <button class="btn ink" id="sealBtn">Seal the slip</button>
+        <div class="sealbox"><span class="wax" id="wax" aria-hidden="true"></span><span id="sealId" class="mono"></span></div>
+      </div>
+      <div class="freeze">
+        <button class="conebtn" id="coneBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 19 17H5Z"/><path d="M12 17v4"/></svg><span>Hoist the storm cone</span></button>
+        <span id="freezeOut" class="hint">No freeze. In the demo a freeze lasts 90 seconds.</span>
+      </div>
+      <p id="ratchetMsg" class="ratchet-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="win console">
+      <form id="cmdForm" class="cmd" autocomplete="off">
+        <label for="cmd" class="hint">Command from <span class="mono">agent-ops</span></label>
+        <div class="cmdrow"><span class="prompt mono">$</span><input id="cmd" class="mono" spellcheck="false" placeholder="kubectl delete deployment api -n prod"><button class="btn ink sm">Send</button></div>
+        <div class="presets" id="presets"></div>
+      </form>
+      <ol class="trace" id="trace" aria-live="polite">
+        <li><b>Read</b><span>Waiting for a command.</span></li>
+        <li><b>Match the sealed slip</b><span></span></li>
+        <li><b>Decision</b><span></span></li>
+      </ol>
+      <div class="logbook">
+        <div class="wh"><b>Logbook</b><div class="lb-btns"><button class="chip" id="verifyBtn">Verify chain</button><button class="chip" id="tamperBtn">Rewrite a line</button></div></div>
+        <ol id="lb" class="loglist"></ol>
+        <p id="verifyOut" class="hint" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COVER ================= -->
+<section class="price" id="cover">
+  <div class="head2">
+    <h2><span>The gate is free.</span><span>The cover is paid.</span></h2>
+    <p>A gate lowers the risk; it doesn't remove it. An agent can still do damage inside the rules you gave it. Lutine is arranging cover with a licensed insurer so teams can give agents real access and know who pays when it goes wrong. Nothing is on sale yet.</p>
+  </div>
+  <div class="plans">
+    <div class="plan">
+      <h3>Gate</h3>
+      <p class="amt">Free <span>for design partners</span></p>
+      <ul class="ticks"><li>Sealed slips and tighten-only freeze</li><li>Hash-chained logbook you keep</li><li>MCP proxy for your agents (planned)</li><li>Shape the default slip with us</li></ul>
+      <a class="btn ink" href="#partner">Become a design partner</a>
+    </div>
+    <div class="plan">
+      <h3>Cover <span class="tagx">planned</span></h3>
+      <ul class="ticks"><li>Restoring data and systems an agent damaged</li><li>Downtime after a waiting period</li><li>Incident response and forensics</li></ul>
+      <p class="hint">Conditions: every covered agent goes through the gate in enforce mode, a sealed slip that meets the minimum rules, backups that restore, and 30 days of logbook before cover starts. Not covered: intentional acts, agents that bypass the gate, general cyber attacks, war. Policies will be issued by [LICENSED INSURER], not by Lutine.</p>
+    </div>
+    <div class="plan calc" id="calc">
+      <h3>Seaworthiness</h3>
+      <p class="hint">Uses the slip you sealed above. A stricter slip means a cheaper premium.</p>
+      <label>Agents with production access <output id="agentsOut"></output><input type="range" id="agents" min="1" max="50" value="6"></label>
+      <label>Privileged commands per day <output id="actsOut"></output><input type="range" id="acts" min="1" max="4" step="1" value="2"></label>
+      <label>Cover limit <select id="limit"><option value="50000">$50,000</option><option value="100000" selected>$100,000</option><option value="250000">$250,000</option><option value="500000">$500,000</option></select></label>
+      <label class="check"><input type="checkbox" id="backups" checked> Backups restore-tested every week</label>
+      <div class="score"><div class="meter"><i id="meter"></i></div><span><b id="score">0</b>/100</span></div>
+      <p class="premium">Indicative premium <b id="premium">–</b> per month</p>
+      <p class="hint">Illustration only, not an offer. Lutine is pre-launch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLAIMS ================= -->
+<section class="claims" id="claims">
+  <div class="bellbox">
+    <button class="bell" id="bell" aria-label="Ring the bell: once for an incident, twice when a claim is settled">
+      <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 8v16" class="rope"/><g class="cup"><path d="M60 24c-20 0-32 18-32 44v22l-8 12h80l-8-12V68c0-26-12-44-32-44Z"/><path d="M48 102a12 12 0 0 0 24 0"/><path d="M34 80c9-5 17-5 26 0s17 5 26 0"/></g></svg>
+    </button>
+    <p id="bellOut" class="hint" role="status" aria-live="polite">Press the bell.</p>
+  </div>
+  <div>
+    <h2><span>When the bell rings</span></h2>
+    <p>At Lloyd's of London the Lutine bell was rung for news of a ship: once when one was lost, twice when an overdue ship came home. A claim works the same way.</p>
+    <ol class="flow">
+      <li><b>Once: the incident.</b> You report it. The logbook already holds every command around it, with the slip that was in force.</li>
+      <li><b>The evidence is checked.</b> The hash chain shows the log wasn't edited afterwards. An independent adjuster handles large claims, because Lutine shouldn't judge its own gate.</li>
+      <li><b>Twice: settled.</b> The insurer pays, and what went wrong goes back into the default slip for everyone.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= BAND ================= -->
+<section class="band" id="partner">
+  <canvas id="bandCv" aria-label="A storm at sea. Move the pointer across it to open calm water underneath."></canvas>
+  <div class="bandtx">
+    <h2><span>Storm outside.</span><span>Calm inside.</span></h2>
+    <p>We're looking for platform teams that already let agents touch production. Design partners use the gate free, shape the default slip, and get first access to cover.</p>
+    <a class="cta l static" href="mailto:[CONTACT EMAIL]?subject=Lutine%20design%20partner">Become a design partner</a>
+  </div>
+  <span class="hintb" id="hint">Move across the storm</span>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <h2><span>Questions</span></h2>
+  <div class="qs">
+    <details><summary>Is Lutine an insurance company?</summary><p>No. Lutine builds the gate and the risk model. Policies will be issued and paid by a licensed insurer that Lutine works with. Until that partner is announced, no cover is on sale.</p></details>
+    <details><summary>Which agents does it work with?</summary><p>Today the engine reads shell commands: <code>kubectl</code>, <code>terraform</code>, <code>psql</code>, <code>rm</code> and <code>curl</code>; anything else is refused. Planned next: a proxy for agents that use tools over MCP, such as coding agents and on-call agents, so their tool calls pass through the gate without changing how the agent works.</p></details>
+    <details><summary>Can I end a freeze early in an emergency?</summary><p>Not yet: today a freeze ends only when its time runs out. Planned: an owner key, kept outside the agent's session, that can end a freeze early. That step would be written in the logbook and end any cover for that window, so it's a break-glass step, not a setting.</p></details>
+    <details><summary>What if the gate itself has a bug?</summary><p>That's the risk insurers care about most, because one bug could hit every customer at once. The plan: independent security reviews, staged releases and a cap per event. Unknown commands are always refused, so a gap in the parser fails closed.</p></details>
+    <details><summary>Where does the logbook live?</summary><p>With you. Today each line keeps the full command text plus its hash, and anyone with the log can recheck the chain. Planned: an option to share only the hashes with Lutine, so the contents of your commands never leave your systems.</p></details>
+  </div>
+</section>
+
+<footer class="foot">
+  <span class="logo dark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c-1.2 0-2 .8-2 1.8v.6c-4.3 1-7 4.7-7 9.6v5l-2.2 3h22.4l-2.2-3v-5c0-4.9-2.7-8.6-7-9.6v-.6c0-1-.8-1.8-2-1.8Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Lutine</span></span>
+  <p>Lutine is pre-launch. No insurance product is available yet; any future policy will be issued by a licensed insurer. Premium figures on this page are illustrations.</p>
+</footer>
+</div>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

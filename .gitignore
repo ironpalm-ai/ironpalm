@@ -1,0 +1,4 @@
+.DS_Store
+*.log
+*_frames/
+.playwright-mcp/
