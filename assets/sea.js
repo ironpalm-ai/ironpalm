@@ -37,7 +37,7 @@ export const PAL = { sea: [hex("#3b7f8f"), hex("#f4f7f3")], deep: [hex("#1f5463"
 const DARK = hex("#0f3039");
 export const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const CAN_WEBM = false; // the H.264 loops are smaller than VP9 here
-const V = "10";
+const V = "11";
 
 // cover-fit the video into the canvas with a focus point (fx, fy)
 export const cover = (fx, fy, zoom = 1) => (A, vA) => { let w = 1, h = 1; if (A > vA) h = vA / A; else w = A / vA; w /= zoom; h /= zoom; return [fx * (1 - w), fy * (1 - h), w, h]; };

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- Renders the X (Twitter) avatar and banner from the site's dither renderer. Open via the dev server:
+     /brand/x/render.html?k=banner  (1500x500)   /brand/x/render.html?k=avatar  (400x400) -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#08090c;overflow:hidden}
+#s{position:relative;overflow:hidden;color:#f4f7f3;font-family:Inter,sans-serif}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0}
+.k-banner #s{width:1500px;height:500px}
+.k-banner .shade{background:linear-gradient(90deg,rgba(8,9,12,.86) 0%,rgba(8,9,12,.55) 38%,rgba(8,9,12,0) 62%)}
+.txt{position:absolute;left:96px;top:74px}
+.brand{display:flex;align-items:center;gap:16px;font:500 34px Inter;letter-spacing:-.01em}
+.brand img{width:46px;height:46px;filter:drop-shadow(0 1px 2px rgba(8,9,12,.7))}
+.tag{display:inline-block;margin-left:6px;padding:5px 12px;border:1px solid rgba(255,255,255,.5);font:400 14px "DM Mono";letter-spacing:.06em}
+h1{margin-top:44px;font:300 54px/60px "DM Mono";letter-spacing:-.025em;text-shadow:0 2px 10px rgba(8,9,12,.5)}
+h1 span{display:block}
+h1 .dim{color:rgba(244,247,243,.62)}
+.url{position:absolute;right:56px;bottom:40px;font:400 20px "DM Mono";letter-spacing:.04em;padding:10px 18px;background:rgba(8,9,12,.72);border:1px solid rgba(255,255,255,.28)}
+.k-avatar #s{width:400px;height:400px}
+.k-avatar .shade{background:radial-gradient(circle at 50% 50%,rgba(8,9,12,0) 55%,rgba(8,9,12,.45) 100%)}
+.k-avatar .txt,.k-avatar .url{display:none}
+.k-banner .ava{display:none}
+</style></head>
+<body><div id="s"><canvas id="cv"></canvas><div class="shade"></div>
+<div class="txt">
+  <div class="brand"><img src="/assets/logo.png" alt="">Iron Palm <span class="tag">AI AGENT GATE</span></div>
+  <h1><span>Agents draw the sword.</span><span>Rules decide the cut.</span><span class="dim">Cover takes the fall.</span></h1>
+</div>
+<div class="url">ironpalm.xyz</div>
+</div>
+<script type="module">
+import { ditherCanvas, cover, PAL } from "/assets/sea.js";
+const p = new URLSearchParams(location.search), k = p.get("k") || "banner";
+document.body.className = "k-" + k;
+const fx = +(p.get("fx") ?? (k === "avatar" ? 0.66 : 1)), fy = +(p.get("fy") ?? (k === "avatar" ? 0.3 : 0.42)), z = +(p.get("z") ?? (k === "avatar" ? 2.1 : 1));
+ditherCanvas(document.getElementById("cv"), { src: "/assets/hero", pal: PAL.sea, cell: +(p.get("cell") ?? 1), rect: cover(fx, fy, z) });
+</script></body></html>
