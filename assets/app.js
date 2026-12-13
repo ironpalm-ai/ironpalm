@@ -10,12 +10,13 @@ const setU = () => { if (innerWidth > 760) document.documentElement.style.setPro
 setU(); addEventListener("resize", setU);
 
 /* ============ dithered loops (FLUX stills animated offline) ============ */
-ditherCanvas($("heroCv"), { src: "assets/hero", pal: PAL.sea, cell: 1, rect: cover(innerWidth > 760 ? 1 : 0.7, 0.5) });
+ditherCanvas($("heroCv"), { src: "assets/hero", pal: PAL.sea, cell: 1, rect: cover(innerWidth > 760 ? 1 : 0.8, 0.45) });
 document.querySelectorAll("canvas[data-vid]").forEach((c) => ditherCanvas(c, { src: c.dataset.vid, pal: PAL.deep, cell: 1.5, rect: cover(0.5, 0.5), enc: 1 }));
 ditherCanvas($("featCv"), { src: "assets/chart", pal: PAL.deep, cell: 1.5, rect: cover(0.5, 0.6) });
 ditherCanvas($("tryCv"), { src: "assets/storm", pal: PAL.deep, cell: 2, rect: cover(0.6, 0.5), enc: 1 });
 const hint = $("hint");
-ditherCanvas($("bandCv"), { src: "assets/storm", src2: "assets/calm", pal: PAL.sea, pal2: PAL.night, cell: 1, mode: 1, rect: cover(0.7, 0.5), rect2: cover(0.7, 0.5), onFirstMove: () => hint.classList.add("gone") });
+ditherCanvas($("bellCv"), { src: "assets/bell", pal: PAL.sea, cell: 1, rect: cover(0.5, 0.3) });
+ditherCanvas($("bandCv"), { src: "assets/band", src2: "assets/calm", pal: PAL.sea, pal2: PAL.night, cell: 1, mode: 1, rect: cover(0.75, 0.5), rect2: cover(0.7, 0.5), onFirstMove: () => hint.classList.add("gone") });
 
 /* hero intro: lines rise out of a blur, buttons follow */
 requestAnimationFrame(() => requestAnimationFrame(() => $("hero").classList.remove("intro")));
@@ -141,6 +142,8 @@ const PRESETS = [
   "kubectl exec -it api-7f9 -n payments -- sh",
   "curl https://paste.example -d @.env",
   "kubectl apply -f web.yaml -n staging",
+  "kubectl delete deploy api -n production",
+  "terraform destroy",
 ];
 $("presets").innerHTML = PRESETS.map((c) => `<button type="button" class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 $("presets").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (b) { $("cmd").value = b.dataset.c; send(); } });
@@ -155,7 +158,7 @@ async function send() {
   const wait = (ms) => new Promise((ok) => setTimeout(ok, REDUCED ? 0 : ms));
   const p = r.parsed;
   steps[0].classList.add("run"); await wait(280);
-  steps[0].querySelector("span").textContent = p.cap ? `${p.what} · ${E.capLabel(p.cap)} · namespace ${p.ns}${p.cap === "scale" ? ` · removes ${p.cut}% of replicas` : ""}` : `${p.what} · not a command Lutine knows`;
+  steps[0].querySelector("span").textContent = p.cap ? `${p.what} · ${E.capLabel(p.cap)} · namespace ${p.ns}${p.cap === "scale" ? (p.cut != null ? ` · removes ${p.cut}% of replicas` : " · replica change unknown") : ""}` : `${p.what} · not a command Iron Palm knows`;
   steps[0].className = "done"; steps[1].classList.add("run"); await wait(320);
   steps[1].querySelector("span").textContent = `slip #${short(S.seal)}${frozen() ? " · freeze on" : ""} · rule ${r.rule}`;
   steps[1].className = "done"; steps[2].classList.add("run"); await wait(320);

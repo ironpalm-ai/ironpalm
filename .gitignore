@@ -2,3 +2,6 @@
 *.log
 *_frames/
 .playwright-mcp/
+.lutine/
+.ironpalm/
+node_modules/

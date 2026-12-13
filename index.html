@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lutine · A tighten-only gate for AI agents in production</title>
-<meta name="description" content="Lutine puts a gate in front of every AI agent that touches production. During a freeze its rules can only tighten, every command lands in a hash-chained logbook, and cover from a licensed insurer pays for what still gets through.">
+<title>Iron Palm · A tighten-only gate for AI agents in production</title>
+<meta name="description" content="Iron Palm puts a gate in front of every AI agent that touches production. During a freeze its rules can only tighten, every command lands in a hash-chained logbook, and cover from a licensed insurer pays for what still gets through.">
 <meta name="theme-color" content="#3b7f8f">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -19,9 +19,9 @@
   <canvas id="heroCv" aria-hidden="true"></canvas>
   <div class="hl h1l"></div><div class="hl h2l"></div>
   <nav class="nav" aria-label="Main">
-    <a class="logo" href="#hero" aria-label="Lutine home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c-1.2 0-2 .8-2 1.8v.6c-4.3 1-7 4.7-7 9.6v5l-2.2 3h22.4l-2.2-3v-5c0-4.9-2.7-8.6-7-9.6v-.6c0-1-.8-1.8-2-1.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12.6 26.3a3.5 3.5 0 0 0 6.8 0" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 18.5c2.4-1.4 4.6-1.4 7 0s4.6 1.4 7 0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-      <span>Lutine</span>
+    <a class="logo" href="#hero" aria-label="Iron Palm home">
+      <img class="mark" src="assets/logo.png" alt="">
+      <span>Iron Palm</span>
     </a>
     <span class="pill">Pre-launch</span>
     <div class="links"><a href="#how">How it works</a><a href="#try">Try the gate</a><a href="#cover">Cover</a><a href="#claims">Claims</a><a href="#faq">FAQ</a></div>
@@ -34,7 +34,7 @@
     <span class="vdiv"></span>
     <div class="marq" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
   </div>
-  <h1 class="h"><span>Agents at the helm.</span><span>Rules on the shore.</span><span class="dim">Cover in the hold.</span></h1>
+  <h1 class="h"><span>Agents draw the sword.</span><span>Rules decide the cut.</span><span class="dim">Cover takes the fall.</span></h1>
   <a class="cta l" href="#try">Try the gate</a>
   <a class="cta d" href="#how">How it works</a>
 </header>
@@ -43,7 +43,7 @@
 <section class="s2">
   <div class="head2">
     <h2><span>The gate an agent</span><span>can't talk its</span><span>way past</span></h2>
-    <p>Agents now hold the same keys as your engineers: <code>kubectl</code>, <code>terraform</code>, the production database. Usually the only thing between a confused agent and <code>terraform destroy</code> is a line in a prompt. Lutine sits outside the agent's session. It checks every command against a sealed slip, refuses anything it doesn't recognise, and during a freeze its rules can only tighten.</p>
+    <p>Agents now hold the same keys as your engineers: <code>kubectl</code>, <code>terraform</code>, the production database. Usually the only thing between a confused agent and <code>terraform destroy</code> is a line in a prompt. Iron Palm sits outside the agent's session. It checks every command against a sealed slip, refuses anything it doesn't recognise, and during a freeze its rules can only tighten.</p>
   </div>
   <div class="cards">
     <article class="card c1">
@@ -94,7 +94,7 @@
 <!-- ================= HOW (tabs) ================= -->
 <section class="feat" id="how">
   <div class="fcol">
-    <div class="tabs" role="tablist" aria-label="How Lutine works">
+    <div class="tabs" role="tablist" aria-label="How Iron Palm works">
       <span class="slab" aria-hidden="true"></span>
       <button class="tab on" role="tab" aria-selected="true" data-i="0">Slip<span class="prog"><i></i></span></button>
       <button class="tab" role="tab" aria-selected="false" data-i="1">Cone<span class="prog"><i></i></span></button>
@@ -107,7 +107,7 @@
       <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg><b>Default deny</b><span>Commands it doesn't know are refused.</span></div>
       <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 20 18H4Z"/><path d="M12 18v3"/></svg><b>Tighten-only freeze</b><span>Rules can be added, never relaxed.</span></div>
       <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="6" rx="1"/><rect x="4" y="15" width="16" height="6" rx="1"/><path d="M9 9v6"/></svg><b>Hash-chained log</b><span>Anyone with the log can recheck it.</span></div>
-      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l3 3v15H6Z"/><path d="M9 11h6M9 15h6"/></svg><b>MCP proxy <em class="soon">planned</em></b><span>Agents will keep working the same way.</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l3 3v15H6Z"/><path d="M9 11h6M9 15h6"/></svg><b>MCP proxy</b><span>Agents keep working the same way.</span></div>
     </div>
   </div>
   <div class="fimg">
@@ -165,19 +165,19 @@
 <section class="price" id="cover">
   <div class="head2">
     <h2><span>The gate is free.</span><span>The cover is paid.</span></h2>
-    <p>A gate lowers the risk; it doesn't remove it. An agent can still do damage inside the rules you gave it. Lutine is arranging cover with a licensed insurer so teams can give agents real access and know who pays when it goes wrong. Nothing is on sale yet.</p>
+    <p>A gate lowers the risk; it doesn't remove it. An agent can still do damage inside the rules you gave it. Iron Palm is arranging cover with a licensed insurer so teams can give agents real access and know who pays when it goes wrong. Nothing is on sale yet.</p>
   </div>
   <div class="plans">
     <div class="plan">
       <h3>Gate</h3>
       <p class="amt">Free <span>for design partners</span></p>
-      <ul class="ticks"><li>Sealed slips and tighten-only freeze</li><li>Hash-chained logbook you keep</li><li>MCP proxy for your agents (planned)</li><li>Shape the default slip with us</li></ul>
+      <ul class="ticks"><li>Sealed slips and tighten-only freeze</li><li>Hash-chained logbook you keep</li><li>CLI and MCP proxy for your agents</li><li>Shape the default slip with us</li></ul>
       <a class="btn ink" href="#partner">Become a design partner</a>
     </div>
     <div class="plan">
       <h3>Cover <span class="tagx">planned</span></h3>
       <ul class="ticks"><li>Restoring data and systems an agent damaged</li><li>Downtime after a waiting period</li><li>Incident response and forensics</li></ul>
-      <p class="hint">Conditions: every covered agent goes through the gate in enforce mode, a sealed slip that meets the minimum rules, backups that restore, and 30 days of logbook before cover starts. Not covered: intentional acts, agents that bypass the gate, general cyber attacks, war. Policies will be issued by [LICENSED INSURER], not by Lutine.</p>
+      <p class="hint">Conditions: every covered agent goes through the gate in enforce mode, a sealed slip that meets the minimum rules, backups that restore, and 30 days of logbook before cover starts. Not covered: intentional acts, agents that bypass the gate, general cyber attacks, war. Policies will be issued by [LICENSED INSURER], not by Iron Palm.</p>
     </div>
     <div class="plan calc" id="calc">
       <h3>Seaworthiness</h3>
@@ -188,7 +188,7 @@
       <label class="check"><input type="checkbox" id="backups" checked> Backups restore-tested every week</label>
       <div class="score"><div class="meter"><i id="meter"></i></div><span><b id="score">0</b>/100</span></div>
       <p class="premium">Indicative premium <b id="premium">–</b> per month</p>
-      <p class="hint">Illustration only, not an offer. Lutine is pre-launch.</p>
+      <p class="hint">Illustration only, not an offer. Iron Palm is pre-launch.</p>
     </div>
   </div>
 </section>
@@ -196,17 +196,18 @@
 <!-- ================= CLAIMS ================= -->
 <section class="claims" id="claims">
   <div class="bellbox">
+    <canvas id="bellCv" aria-hidden="true"></canvas>
     <button class="bell" id="bell" aria-label="Ring the bell: once for an incident, twice when a claim is settled">
       <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 8v16" class="rope"/><g class="cup"><path d="M60 24c-20 0-32 18-32 44v22l-8 12h80l-8-12V68c0-26-12-44-32-44Z"/><path d="M48 102a12 12 0 0 0 24 0"/><path d="M34 80c9-5 17-5 26 0s17 5 26 0"/></g></svg>
     </button>
-    <p id="bellOut" class="hint" role="status" aria-live="polite">Press the bell.</p>
+    <p id="bellOut" class="hint" role="status" aria-live="polite">Ring the bell.</p>
   </div>
   <div>
-    <h2><span>When the bell rings</span></h2>
-    <p>At Lloyd's of London the Lutine bell was rung for news of a ship: once when one was lost, twice when an overdue ship came home. A claim works the same way.</p>
+    <h2><span>Ring once.</span><span>Stay calm.</span></h2>
+    <p>At Lloyd's of London the Lutine bell was rung once when a ship was lost and twice when an overdue one came home. A claim works the same way: no panic, no argument, just the record.</p>
     <ol class="flow">
       <li><b>Once: the incident.</b> You report it. The logbook already holds every command around it, with the slip that was in force.</li>
-      <li><b>The evidence is checked.</b> The hash chain shows the log wasn't edited afterwards. An independent adjuster handles large claims, because Lutine shouldn't judge its own gate.</li>
+      <li><b>The evidence is checked.</b> The hash chain shows the log wasn't edited afterwards. An independent adjuster handles large claims, because Iron Palm shouldn't judge its own gate.</li>
       <li><b>Twice: settled.</b> The insurer pays, and what went wrong goes back into the default slip for everyone.</li>
     </ol>
   </div>
@@ -214,30 +215,30 @@
 
 <!-- ================= BAND ================= -->
 <section class="band" id="partner">
-  <canvas id="bandCv" aria-label="A storm at sea. Move the pointer across it to open calm water underneath."></canvas>
+  <canvas id="bandCv" aria-label="Three figures running across a sky reflected in still water. Move the pointer across it to open calm water underneath."></canvas>
   <div class="bandtx">
-    <h2><span>Storm outside.</span><span>Calm inside.</span></h2>
-    <p>We're looking for platform teams that already let agents touch production. Design partners use the gate free, shape the default slip, and get first access to cover.</p>
-    <a class="cta l static" href="mailto:[CONTACT EMAIL]?subject=Lutine%20design%20partner">Become a design partner</a>
+    <h2><span>Run ahead.</span><span>We hold the ground.</span></h2>
+    <p>We're looking for platform teams that already let agents run in production. Design partners use the gate free, shape the default slip, and get first access to cover.</p>
+    <a class="cta l static" href="mailto:[CONTACT EMAIL]?subject=Iron%20Palm%20design%20partner">Become a design partner</a>
   </div>
-  <span class="hintb" id="hint">Move across the storm</span>
+  <span class="hintb" id="hint">Move across the sky</span>
 </section>
 
 <!-- ================= FAQ ================= -->
 <section class="faq" id="faq">
   <h2><span>Questions</span></h2>
   <div class="qs">
-    <details><summary>Is Lutine an insurance company?</summary><p>No. Lutine builds the gate and the risk model. Policies will be issued and paid by a licensed insurer that Lutine works with. Until that partner is announced, no cover is on sale.</p></details>
-    <details><summary>Which agents does it work with?</summary><p>Today the engine reads shell commands: <code>kubectl</code>, <code>terraform</code>, <code>psql</code>, <code>rm</code> and <code>curl</code>; anything else is refused. Planned next: a proxy for agents that use tools over MCP, such as coding agents and on-call agents, so their tool calls pass through the gate without changing how the agent works.</p></details>
-    <details><summary>Can I end a freeze early in an emergency?</summary><p>Not yet: today a freeze ends only when its time runs out. Planned: an owner key, kept outside the agent's session, that can end a freeze early. That step would be written in the logbook and end any cover for that window, so it's a break-glass step, not a setting.</p></details>
+    <details><summary>Is Iron Palm an insurance company?</summary><p>No. Iron Palm builds the gate and the risk model. Policies will be issued and paid by a licensed insurer that Iron Palm works with. Until that partner is announced, no cover is on sale.</p></details>
+    <details><summary>Which agents does it work with?</summary><p>The engine reads shell commands: <code>kubectl</code>, <code>helm</code>, <code>terraform</code>, <code>docker</code>, <code>aws</code>, <code>gcloud</code>, <code>psql</code>, <code>rm</code> and <code>curl</code>; anything else is refused. Agents that use tools over MCP, such as coding agents and on-call agents, connect through <code>ironpalm proxy</code>, which checks every tool call before the server sees it, or through <code>ironpalm mcp</code>, which gives them a gated shell. Agents that run commands directly use <code>ironpalm run</code>.</p></details>
+    <details><summary>Can I end a freeze early in an emergency?</summary><p>Yes, with the owner key, which is kept outside the agent's session. <code>ironpalm thaw</code> signs the early end with that key; the step is written in the logbook and ends any cover for that window, so it's a break-glass step, not a setting. Without the key a freeze ends only when its time runs out.</p></details>
     <details><summary>What if the gate itself has a bug?</summary><p>That's the risk insurers care about most, because one bug could hit every customer at once. The plan: independent security reviews, staged releases and a cap per event. Unknown commands are always refused, so a gap in the parser fails closed.</p></details>
-    <details><summary>Where does the logbook live?</summary><p>With you. Today each line keeps the full command text plus its hash, and anyone with the log can recheck the chain. Planned: an option to share only the hashes with Lutine, so the contents of your commands never leave your systems.</p></details>
+    <details><summary>Where does the logbook live?</summary><p>With you. Each line keeps the full command text plus its hash, and anyone with the log can recheck the chain. The owner key can sign the head of the chain (<code>ironpalm anchor</code>), so a log rewritten from scratch no longer matches. With <code>ironpalm anchor --chain</code> that hash is also published in a transaction on any EVM chain, so not even the owner can rewrite the log and re-sign it: anyone can check it against the chain. To share, <code>ironpalm export</code> writes only the hashes and decisions, so the contents of your commands never leave your systems; you can reveal a single line later and its hash proves it belongs to the chain.</p></details>
   </div>
 </section>
 
 <footer class="foot">
-  <span class="logo dark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c-1.2 0-2 .8-2 1.8v.6c-4.3 1-7 4.7-7 9.6v5l-2.2 3h22.4l-2.2-3v-5c0-4.9-2.7-8.6-7-9.6v-.6c0-1-.8-1.8-2-1.8Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Lutine</span></span>
-  <p>Lutine is pre-launch. No insurance product is available yet; any future policy will be issued by a licensed insurer. Premium figures on this page are illustrations.</p>
+  <span class="logo dark"><img class="mark" src="assets/logo.png" alt=""><span>Iron Palm</span></span>
+  <p>Iron Palm is pre-launch. No insurance product is available yet; any future policy will be issued by a licensed insurer. Premium figures on this page are illustrations.</p>
 </footer>
 </div>
 <script type="module" src="assets/app.js"></script>

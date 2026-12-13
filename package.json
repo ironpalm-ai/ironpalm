@@ -1,0 +1,28 @@
+{
+    "name":  "ironpalm",
+    "version":  "0.1.0",
+    "description":  "A tighten-only gate for AI agents that touch production: sealed slips, storm-cone freezes, a hash-chained logbook, and an MCP proxy.",
+    "type":  "module",
+    "bin":  {
+                "ironpalm":  "bin/ironpalm.js"
+            },
+    "files":  [
+                  "bin",
+                  "lib",
+                  "assets/engine.js"
+              ],
+    "scripts":  {
+                    "test":  "node --test \"test/*.test.js\"",
+                    "dev":  "node scripts/serve.js"
+                },
+    "engines":  {
+                    "node":  "\u003e=20"
+                },
+    "private":  true,
+    "optionalDependencies":  {
+                                 "ethers":  "^6.17.0"
+                             },
+    "overrides":  {
+                      "ws":  "^8.23.2"
+                  }
+}

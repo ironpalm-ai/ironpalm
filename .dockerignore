@@ -1,0 +1,14 @@
+node_modules
+.git
+.ironpalm
+.lutine
+.playwright-mcp
+assets/*.mp4
+brand
+test
+index.html
+assets/app.js
+assets/sea.js
+assets/style.css
+assets/*.png
+assets/*.svg
