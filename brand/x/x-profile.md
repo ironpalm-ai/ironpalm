@@ -44,5 +44,5 @@ Shorter alternative:
 > ironpalm.xyz
 
 ## Token (branding only, no token in the code yet)
-- Name: Iron Palm AI
+- Name: Ironpalm AI
 - Ticker: $IPALM
