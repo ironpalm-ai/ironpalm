@@ -177,7 +177,7 @@
     <div class="plan">
       <h3>Cover <span class="tagx">planned</span></h3>
       <ul class="ticks"><li>Restoring data and systems an agent damaged</li><li>Downtime after a waiting period</li><li>Incident response and forensics</li></ul>
-      <p class="hint">Conditions: every covered agent goes through the gate in enforce mode, a sealed slip that meets the minimum rules, backups that restore, and 30 days of logbook before cover starts. Not covered: intentional acts, agents that bypass the gate, general cyber attacks, war. Policies will be issued by [LICENSED INSURER], not by Iron Palm.</p>
+      <p class="hint">Conditions: every covered agent goes through the gate in enforce mode, a sealed slip that meets the minimum rules, backups that restore, and 30 days of logbook before cover starts. Not covered: intentional acts, agents that bypass the gate, general cyber attacks, war. Policies will be issued by a licensed insurance partner (to be announced), not by Iron Palm.</p>
     </div>
     <div class="plan calc" id="calc">
       <h3>Seaworthiness</h3>
@@ -219,7 +219,16 @@
   <div class="bandtx">
     <h2><span>Run ahead.</span><span>We hold the ground.</span></h2>
     <p>We're looking for platform teams that already let agents run in production. Design partners use the gate free, shape the default slip, and get first access to cover.</p>
-    <a class="cta l static" href="mailto:[CONTACT EMAIL]?subject=Iron%20Palm%20design%20partner">Become a design partner</a>
+    <form class="pform" id="pform" novalidate>
+      <div class="prow">
+        <label><span>Work email</span><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@company.com"></label>
+        <label><span>Team or company</span><input type="text" name="team" required maxlength="120" autocomplete="organization" placeholder="Platform team, Acme"></label>
+      </div>
+      <label><span>What do your agents touch? <i>optional</i></span><input type="text" name="note" maxlength="1000" placeholder="kubectl on two clusters, Terraform, Postgres"></label>
+      <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="cta l" type="submit">Become a design partner</button>
+      <p class="pmsg" id="pmsg" role="status" aria-live="polite"></p>
+    </form>
   </div>
   <span class="hintb" id="hint">Move across the sky</span>
 </section>

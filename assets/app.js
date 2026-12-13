@@ -221,3 +221,24 @@ $("bell").addEventListener("click", () => {
 /* the default slip is sealed so the gate has rules from the first command */
 await seal("owner");
 renderLog();
+
+/* design-partner signup (POST /api/partner, stored on the Iron Palm server) */
+{
+  const f = $("pform"), msg = $("pmsg");
+  if (f) f.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const d = Object.fromEntries(new FormData(f)), btn = f.querySelector("button");
+    const say = (t, cls) => { msg.textContent = t; msg.className = "pmsg " + (cls || ""); };
+    f.email.setAttribute("aria-invalid", String(!f.email.checkValidity() || !d.email));
+    f.team.setAttribute("aria-invalid", String(!d.team.trim()));
+    if (!d.email || !f.email.checkValidity()) return say("Enter a valid work email.", "err"), f.email.focus();
+    if (!d.team.trim()) return say("Tell us your team or company.", "err"), f.team.focus();
+    btn.disabled = true; say("Sending…");
+    try {
+      const r = await fetch("/api/partner", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || "Something went wrong. Try again.");
+      f.classList.add("done"); say("Thanks. You're on the design-partner list; we'll write to " + d.email.trim() + ".", "ok");
+    } catch (e) { say(e.message || "Network error. Try again.", "err"); btn.disabled = false; }
+  });
+}

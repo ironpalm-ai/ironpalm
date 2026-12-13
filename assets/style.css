@@ -455,3 +455,27 @@ legend,.hint,.cap small,.score span{color:#8a8f99}
 @media (max-width:760px){.logo img.mark{width:calc(var(--u)*26);height:calc(var(--u)*26)}}
 .logo img.mark,.foot .logo img.mark{width:calc(var(--u)*21);height:calc(var(--u)*21);filter:drop-shadow(0 0 1.5px rgba(8,9,12,.95)) drop-shadow(0 1px 3px rgba(8,9,12,.6))}
 @media (max-width:760px){.logo img.mark{width:calc(var(--u)*27);height:calc(var(--u)*27)}}
+/* design-partner form in the band */
+.pform{pointer-events:auto;margin-top:calc(var(--u)*12);display:grid;gap:calc(var(--u)*5);width:calc(var(--u)*250);max-width:100%}
+.pform .prow{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*5)}
+.pform label{display:grid;gap:calc(var(--u)*1.8);font:400 calc(var(--u)*4.6) var(--mono);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.pform label i{font-style:normal;color:rgba(255,255,255,.5)}
+.pform input{height:calc(var(--u)*17);padding:0 calc(var(--u)*5);background:rgba(8,9,12,.62);border:1px solid rgba(255,255,255,.35);color:#fff;font:400 calc(var(--u)*5.6) var(--sans);outline:none;border-radius:0;backdrop-filter:blur(4px)}
+.pform input::placeholder{color:rgba(255,255,255,.38)}
+.pform input:focus{border-color:#fff;background:rgba(8,9,12,.78)}
+.pform input[aria-invalid="true"]{border-color:#ff8f8f}
+.pform .cta{position:static;width:auto;justify-self:start;padding:0 calc(var(--u)*10);border:0;cursor:pointer;opacity:1;filter:none;transform:none}
+.pform .cta[disabled]{opacity:.6;cursor:progress}
+.pform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pmsg{min-height:1.4em;font:400 calc(var(--u)*5) var(--mono);color:#fff}
+.pmsg.err{color:#ffb4b4}.pmsg.ok{color:#b9f5c8}
+.pform.done .prow,.pform.done label,.pform.done .cta{display:none}
+@media (max-width:760px){.pform{width:100%}.pform .prow{grid-template-columns:1fr}}
+.pform label{font-size:calc(var(--u)*5.2)}
+@media (max-width:760px){
+  .bandtx{left:calc(var(--u)*14);right:calc(var(--u)*14);width:auto;padding:calc(var(--u)*14);background:rgba(8,9,12,.62);backdrop-filter:blur(6px)}
+  .pform label{font-size:calc(var(--u)*9)}
+  .pform input{height:calc(var(--u)*34);font-size:calc(var(--u)*12);padding:0 calc(var(--u)*9)}
+  .pform .cta{height:calc(var(--u)*36);font-size:calc(var(--u)*11)}
+  .pmsg{font-size:calc(var(--u)*10)}
+}
