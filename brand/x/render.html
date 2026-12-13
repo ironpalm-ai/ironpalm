@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Renders the X (Twitter) avatar and banner from the site's dither renderer. Open via the dev server:
-     /brand/x/render.html?k=banner  (1500x500)   /brand/x/render.html?k=avatar  (400x400) -->
+     /brand/x/render.html?k=banner  (1500x500)   /brand/x/render.html?k=avatar  (400x400)   /brand/x/render.html?k=logo  (800x800, silver ring) -->
 <html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -23,6 +23,11 @@ h1 .dim{color:rgba(244,247,243,.62)}
 .k-avatar .shade{background:radial-gradient(circle at 50% 50%,rgba(8,9,12,0) 55%,rgba(8,9,12,.45) 100%)}
 .k-avatar .txt,.k-avatar .url{display:none}
 .k-banner .ava{display:none}
+.k-logo #s{width:800px;height:800px}
+.k-logo .txt,.k-logo .url{display:none}
+.k-logo .shade{background:radial-gradient(circle at 50% 50%,rgba(15,48,57,0) 40%,rgba(15,48,57,.55) 100%)}
+.ring{display:none}
+.k-logo .ring{display:block;position:absolute;left:50%;top:50%;width:84%;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 10px rgba(8,20,26,.75)) drop-shadow(0 0 2px rgba(8,20,26,.9))}
 </style></head>
 <body><div id="s"><canvas id="cv"></canvas><div class="shade"></div>
 <div class="txt">
@@ -30,11 +35,12 @@ h1 .dim{color:rgba(244,247,243,.62)}
   <h1><span>Agents draw the sword.</span><span>Rules decide the cut.</span><span class="dim">Cover takes the fall.</span></h1>
 </div>
 <div class="url">ironpalm.xyz</div>
+<img class="ring" src="/brand/x/ring-silver.png" alt="">
 </div>
 <script type="module">
 import { ditherCanvas, cover, PAL } from "/assets/sea.js";
 const p = new URLSearchParams(location.search), k = p.get("k") || "banner";
 document.body.className = "k-" + k;
-const fx = +(p.get("fx") ?? (k === "avatar" ? 0.66 : 1)), fy = +(p.get("fy") ?? (k === "avatar" ? 0.3 : 0.42)), z = +(p.get("z") ?? (k === "avatar" ? 2.1 : 1));
+const fx = +(p.get("fx") ?? (k === "avatar" ? 0.66 : k === "logo" ? 0.15 : 1)), fy = +(p.get("fy") ?? (k === "avatar" ? 0.3 : k === "logo" ? 0.7 : 0.42)), z = +(p.get("z") ?? (k === "avatar" ? 2.1 : k === "logo" ? 1.6 : 1));
 ditherCanvas(document.getElementById("cv"), { src: "/assets/hero", pal: PAL.sea, cell: +(p.get("cell") ?? 1), rect: cover(fx, fy, z) });
 </script></body></html>

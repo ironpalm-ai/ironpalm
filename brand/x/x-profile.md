@@ -5,7 +5,8 @@
 |---|---|---|
 | `x-banner.png` | 1500 × 500 | Header / banner |
 | `x-avatar.png` | 400 × 400 | Profile photo (character) |
-| `x-logo.png`   | 400 × 400 | Profile photo alternative (thorn ring logo) |
+| `x-logo.png`   | 800 × 800 | Profile photo: silver thorn ring on the blue dither (recommended) |
+| `ring-silver.png` | 800 × 800 | The silver ring alone, transparent |
 | `render.html`  | – | Re-renders the banner and avatar from the site's dither (open via `npm run dev`) |
 
 X shows the profile photo as a circle, and on desktop it covers the bottom-left corner of the banner.
