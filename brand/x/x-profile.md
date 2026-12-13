@@ -7,7 +7,6 @@
 | `x-avatar.png` | 400 × 400 | Profile photo (character) |
 | `x-logo.png`   | 800 × 800 | Profile photo: silver thorn ring on the blue dither (recommended) |
 | `ring-silver.png` | 800 × 800 | The silver ring alone, transparent |
-| `logo.svg` | vector | The ring as clean vectors (any size); regenerate with `node brand/x/make-logo.mjs` |
 | `render.html`  | – | Re-renders the banner and avatar from the site's dither (open via `npm run dev`) |
 
 X shows the profile photo as a circle, and on desktop it covers the bottom-left corner of the banner.
