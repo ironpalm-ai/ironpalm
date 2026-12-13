@@ -106,6 +106,13 @@ test("commandOf reads shell and SQL tool calls", () => {
   assert.equal(commandOf("exec", { command: ["kubectl", "delete", "pod", "a"] }), "kubectl delete pod a");
   assert.equal(commandOf("query", { sql: "DROP TABLE x" }), 'psql -c "DROP TABLE x"');
   assert.equal(commandOf("read_file", { path: "/etc/passwd" }), null);
+  // mcp-server-commands (run_process) sends command_line or argv
+  assert.equal(commandOf("run_process", { command_line: "git status", mode: "shell" }), "git status");
+  assert.equal(commandOf("run_process", { argv: ["kubectl", "get", "pods"] }), "kubectl get pods");
+  // two different commands in one call, or a script on stdin: refuse
+  assert.equal(commandOf("run_process", { command_line: "kubectl get pods", argv: ["rm", "-rf", "/"] }), null);
+  assert.equal(commandOf("run_process", { command_line: "bash", stdin_text: "rm -rf /" }), null);
+  assert.equal(commandOf("run_process", { command_line: "kubectl get pods", argv: ["kubectl", "get", "pods"] }), "kubectl get pods");
 });
 
 /* ---------- MCP end to end ---------- */
