@@ -6,6 +6,7 @@
 <title>Iron Palm · A tighten-only gate for AI agents in production</title>
 <meta name="description" content="Iron Palm puts a gate in front of every AI agent that touches production. During a freeze its rules can only tighten, every command lands in a hash-chained logbook, and cover from a licensed insurer pays for what still gets through.">
 <meta name="theme-color" content="#3b7f8f">
+<link rel="canonical" href="https://ironpalm.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ironpalm.xyz/">
 <meta property="og:title" content="Iron Palm · A tighten-only gate for AI agents in production">
@@ -153,7 +154,7 @@
       <fieldset><legend>Capabilities</legend><div id="caps" class="caps"></div></fieldset>
       <fieldset><legend>Protected namespaces</legend><div id="nss" class="nss"></div></fieldset>
       <fieldset><legend>Largest scale-down in a protected namespace</legend>
-        <div class="lever"><input type="range" id="scaleDown" min="0" max="100" step="25" aria-describedby="scaleOut"><output id="scaleOut"></output></div>
+        <div class="lever"><input type="range" id="scaleDown" min="0" max="100" step="25" aria-describedby="scaleOut" aria-label="Largest scale-down allowed in a protected namespace"><output id="scaleOut"></output></div>
       </fieldset>
       <div class="slip-foot">
         <button class="btn ink" id="sealBtn">Seal the slip</button>
@@ -206,8 +207,8 @@
     <div class="plan calc" id="calc">
       <h3>Seaworthiness</h3>
       <p class="hint">Uses the slip you sealed above. A stricter slip means a cheaper premium.</p>
-      <label>Agents with production access <output id="agentsOut"></output><input type="range" id="agents" min="1" max="50" value="6"></label>
-      <label>Privileged commands per day <output id="actsOut"></output><input type="range" id="acts" min="1" max="4" step="1" value="2"></label>
+      <label>Agents with production access <output id="agentsOut"></output><input type="range" id="agents" min="1" max="50" value="6" aria-label="Number of agents"></label>
+      <label>Privileged commands per day <output id="actsOut"></output><input type="range" id="acts" min="1" max="4" step="1" value="2" aria-label="What the agents can do"></label>
       <label>Cover limit <select id="limit"><option value="50000">$50,000</option><option value="100000" selected>$100,000</option><option value="250000">$250,000</option><option value="500000">$500,000</option></select></label>
       <label class="check"><input type="checkbox" id="backups" checked> Backups restore-tested every week</label>
       <div class="score"><div class="meter"><i id="meter"></i></div><span><b id="score">0</b>/100</span></div>
@@ -252,7 +253,7 @@
       <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <button class="cta l" type="submit">Become a design partner</button>
       <p class="pmsg" id="pmsg" role="status" aria-live="polite"></p>
-      <p class="pdm">Prefer DMs? <a href="https://x.com/Ironpalm_AI" target="_blank" rel="noopener">@Ironpalm_AI on X</a></p>
+      <p class="pdm">Prefer DMs? <a href="https://x.com/Ironpalm_AI" target="_blank" rel="noopener">@Ironpalm_AI on X</a> · We only use these details to reply (<a href="/privacy">privacy</a>).</p>
     </form>
   </div>
   <span class="hintb" id="hint">Move across the sky</span>
@@ -276,6 +277,7 @@
   <p>Iron Palm is pre-launch. No insurance product is available yet; any future policy will be issued by a licensed insurer. Premium figures on this page are illustrations.</p>
   <a class="xfoot" href="https://github.com/ironpalm-ai/ironpalm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>GitHub</span></a>
   <a class="xfoot" href="https://x.com/Ironpalm_AI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@Ironpalm_AI</span></a>
+  <a class="xfoot" href="/privacy"><span>Privacy</span></a>
 </footer>
 </div>
 <script type="module" src="assets/app.js"></script>

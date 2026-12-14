@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy · Iron Palm</title>
+<meta name="description" content="What Iron Palm collects on ironpalm.xyz and what it does with it.">
+<link rel="canonical" href="https://ironpalm.xyz/privacy">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-ring-32.png?v=2">
+<link rel="shortcut icon" href="/favicon.ico?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#08090c;color:#cfd3da;font:400 16px/1.7 Inter,system-ui,sans-serif}
+  main{max-width:720px;margin:0 auto;padding:56px 24px 80px}
+  a{color:#fff}
+  .top{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:500;font-size:18px}
+  .top img{width:30px;height:30px}
+  h1{font:400 40px/1.15 "DM Mono",monospace;color:#fff;letter-spacing:-.02em;margin:48px 0 8px}
+  h2{font:500 18px/1.4 Inter,sans-serif;color:#fff;margin:36px 0 6px}
+  .muted{color:#8a8f99;font-size:14px}
+  code{font:400 14px "DM Mono",monospace;color:#e8eaee}
+</style>
+</head>
+<body>
+<main>
+  <a class="top" href="/"><img src="assets/logo-ring.png" alt=""><span>Iron Palm</span></a>
+  <h1>Privacy</h1>
+  <p class="muted">Last updated 14 December 2026</p>
+
+  <h2>The short version</h2>
+  <p>This site sets no cookies and runs no analytics or ads. Apart from ordinary server logs, the only thing we keep is what you send through the design-partner form, and only so we can reply.</p>
+
+  <h2>The design-partner form</h2>
+  <p>If you send it, we store your work email, your team name, the optional note, the time you sent it, and the IP address it came from (so we can spot spam; the form also allows five sends per hour). We use these details only to contact you about the design-partner program. We don't sell them or share them with anyone else.</p>
+
+  <h2>Server logs</h2>
+  <p>Like most web servers, ours writes a standard access log for each request: IP address, page, time and browser type. These logs are kept for about ten days and then deleted. We use them only to keep the site running and to stop abuse.</p>
+  <p>Want your details removed? Send a DM to <a href="https://x.com/Ironpalm_AI" target="_blank" rel="noopener">@Ironpalm_AI</a> or open an issue on <a href="https://github.com/ironpalm-ai/ironpalm" target="_blank" rel="noopener">GitHub</a> without posting the email itself, and we'll delete them.</p>
+
+  <h2>"Try the gate" runs in your browser</h2>
+  <p>The demo on the home page runs the rule engine on your own device. The commands you type there never leave the page.</p>
+
+  <h2>Things we load from others</h2>
+  <p>Fonts come from Google Fonts, so your browser asks Google's servers for them. Links to X and GitHub take you to those sites, which have their own privacy policies.</p>
+
+  <h2>The Iron Palm tool</h2>
+  <p>The <code>ironpalm</code> command-line tool keeps its slip and logbook on your own machine. It sends nothing to us. If you run <code>ironpalm anchor --chain</code>, a hash of your logbook head goes to the public blockchain you choose; the command text does not.</p>
+
+  <h2>Insurance</h2>
+  <p>Iron Palm is pre-launch. No insurance product is offered yet, and no insurance data is collected.</p>
+</main>
+</body>
+</html>
