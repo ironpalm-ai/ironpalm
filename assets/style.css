@@ -498,3 +498,6 @@ legend,.hint,.cap small,.score span{color:#8a8f99}
 .logo img.mark,.foot .logo img.mark{border-radius:0;box-shadow:none;filter:drop-shadow(0 1px 2px rgba(8,9,12,.45))}
 /* band: room for the form notes */
 @media (min-width:761px){.band{height:calc(var(--u)*372)}}
+/* demo video: smaller and centred so it is easy to watch */
+.demov{max-width:880px;margin-left:auto;margin-right:auto;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+@media (max-width:960px){.demov{max-width:none;margin-left:calc(var(--u)*14);margin-right:calc(var(--u)*14)}}
