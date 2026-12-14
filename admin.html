@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Iron Palm</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-ring-32.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#08090c;color:#cfd3da;font:400 15px/1.6 Inter,system-ui,sans-serif;
+    background-image:radial-gradient(circle at 1px 1px,rgba(59,127,143,.22) 1px,transparent 1.4px);background-size:6px 6px}
+  main{max-width:560px;margin:0 auto;padding:48px 20px 80px}
+  .top{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:500;font-size:18px}
+  .top img{width:30px;height:30px}
+  .pill{font:400 11px "DM Mono",monospace;border:1px solid #3b7f8f;color:#9fd2dc;padding:2px 8px;margin-left:6px}
+  h1{font:400 34px/1.15 "DM Mono",monospace;color:#fff;letter-spacing:-.02em;margin:40px 0 6px}
+  .muted{color:#8a8f99;font-size:13px}
+  .card{background:#0f1116;border:1px solid #1f232c;padding:22px;margin-top:22px}
+  label{display:block;font:400 12px "DM Mono",monospace;color:#9aa0aa;margin:14px 0 6px;letter-spacing:.02em}
+  input,select{width:100%;background:#08090c;border:1px solid #2a2f3a;color:#fff;font:400 14px "DM Mono",monospace;padding:11px 12px;outline:none}
+  input:focus,select:focus{border-color:#3b7f8f}
+  .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{font:400 13px "DM Mono",monospace;padding:11px 18px;border:0;cursor:pointer}
+  .l{background:#f1f0ea;color:#0b0b0f}.l:hover{background:#fff}
+  .d{background:#14171e;color:#fff;border:1px solid #2a2f3a}.d:hover{background:#1b1f28}
+  .red{background:#2a1214;color:#ff9a9a;border:1px solid #5a2328}
+  button:disabled{opacity:.55;cursor:progress}
+  .msg{font:400 13px "DM Mono",monospace;margin-top:14px;min-height:20px}
+  .ok{color:#7fe0a6}.err{color:#ff8a8a}
+  .live{font:400 13px "DM Mono",monospace;word-break:break-all;color:#e8eaee}
+  .tag{display:inline-block;font:400 11px "DM Mono",monospace;padding:1px 7px;margin-right:6px}
+  .on{background:#123222;color:#7fe0a6}.off{background:#2a2c33;color:#9aa0aa}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <a class="top" href="/"><img src="assets/logo-ring.png" alt=""><span>Iron Palm</span><span class="pill">Admin</span></a>
+  <h1>Contract address</h1>
+  <p class="muted">Post the $IPALM contract address on ironpalm.xyz. It shows in the hero with a copy button as soon as you save.</p>
+
+  <form class="card" id="login">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required>
+    <div class="row"><button class="l" type="submit">Log in</button></div>
+    <div class="msg" id="lmsg"></div>
+  </form>
+
+  <div id="panel" hidden>
+    <div class="card">
+      <label>Live on the site now</label>
+      <div class="live" id="live">…</div>
+    </div>
+    <form class="card" id="form">
+      <label for="ca">Contract address (CA)</label>
+      <input id="ca" placeholder="0x… or Solana address" spellcheck="false" autocomplete="off">
+      <label for="chain">Chain</label>
+      <select id="chain">
+        <option>Robinhood Chain</option><option>Ethereum</option><option>Base</option><option>Solana</option>
+        <option>BNB Chain</option><option>Arbitrum</option><option>Other</option>
+      </select>
+      <label for="dex">Chart link (optional, e.g. DexScreener)</label>
+      <input id="dex" placeholder="https://dexscreener.com/…" spellcheck="false">
+      <label for="buy">Buy link (optional)</label>
+      <input id="buy" placeholder="https://…" spellcheck="false">
+      <div class="row">
+        <button class="l" type="submit" id="save">Save &amp; publish</button>
+        <button class="d red" type="button" id="hide">Hide CA</button>
+        <button class="d" type="button" id="out">Log out</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let pw = "";
+async function post(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({ error: "Server error." }));
+  if (!r.ok) throw new Error(j.error || "Error " + r.status);
+  return j;
+}
+function showLive(t) {
+  const el = $("live"); el.textContent = "";
+  const tag = document.createElement("span"); tag.className = "tag " + (t.ca ? "on" : "off"); tag.textContent = t.ca ? "LIVE" : "HIDDEN";
+  el.append(tag, t.ca ? `${t.ca} · ${t.chain}` : "No CA on the site.");
+  if (t.ca) { $("ca").value = t.ca; $("chain").value = t.chain; $("dex").value = t.dex || ""; $("buy").value = t.buy || ""; }
+}
+async function loadLive() { showLive(await (await fetch("/api/token", { cache: "no-store" })).json()); }
+function say(el, text, ok) { el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); }
+
+$("login").onsubmit = async (e) => {
+  e.preventDefault();
+  try { await post("/api/admin/login", { password: $("pw").value }); pw = $("pw").value; $("pw").value = "";
+    $("login").hidden = true; $("panel").hidden = false; await loadLive(); }
+  catch (err) { say($("lmsg"), err.message, false); }
+};
+async function save(clear) {
+  const b = [$("save"), $("hide")]; b.forEach((x) => (x.disabled = true));
+  try {
+    const t = await post("/api/admin/token", clear ? { password: pw, ca: "" } : { password: pw, ca: $("ca").value, chain: $("chain").value, dex: $("dex").value, buy: $("buy").value });
+    if (clear) ["ca", "dex", "buy"].forEach((k) => ($(k).value = ""));
+    showLive(t); say($("msg"), clear ? "CA hidden from the site." : "Saved. The CA is live on ironpalm.xyz.", true);
+  } catch (err) { say($("msg"), err.message, false); }
+  b.forEach((x) => (x.disabled = false));
+}
+$("form").onsubmit = (e) => { e.preventDefault(); save(false); };
+$("hide").onclick = () => save(true);
+$("out").onclick = () => { pw = ""; $("panel").hidden = true; $("login").hidden = false; $("lmsg").textContent = ""; };
+</script>
+</body>
+</html>

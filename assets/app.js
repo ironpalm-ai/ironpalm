@@ -242,3 +242,17 @@ renderLog();
     } catch (e) { say(e.message || "Network error. Try again.", "err"); btn.disabled = false; }
   });
 }
+
+// contract address, set from /admin; hidden until there is one
+(async () => {
+  try {
+    const t = await (await fetch("/api/token", { cache: "no-store" })).json();
+    if (!t || !t.ca) return;
+    const $ = (id) => document.getElementById(id);
+    $("caval").textContent = t.ca; $("calab").textContent = "CA · " + t.chain;
+    if (t.dex) { $("cadex").href = t.dex; $("cadex").hidden = false; }
+    if (t.buy) { $("cabuy").href = t.buy; $("cabuy").hidden = false; }
+    $("cacopy").onclick = async () => { try { await navigator.clipboard.writeText(t.ca); $("cacopy").textContent = "Copied"; setTimeout(() => ($("cacopy").textContent = "Copy"), 1500); } catch {} };
+    $("cabox").hidden = false;
+  } catch {}
+})();
