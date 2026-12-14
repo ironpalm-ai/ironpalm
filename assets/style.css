@@ -508,11 +508,13 @@ legend,.hint,.cap small,.score span{color:#8a8f99}
 @media (max-width:760px){.xfoot.npm svg{width:calc(var(--u)*22);height:calc(var(--u)*9)}}
 
 /* contract address, set from /admin */
-.cabox{position:absolute;left:calc(var(--u)*29);top:calc(var(--u)*268);z-index:4;display:flex;align-items:center;gap:calc(var(--u)*4);max-width:calc(100% - var(--u)*58);background:rgba(8,9,12,.72);border:1px solid rgba(159,210,220,.35);padding:calc(var(--u)*3) calc(var(--u)*4);font:400 calc(var(--u)*5) var(--mono);color:#e8eaee;backdrop-filter:blur(4px)}
+.cabox{position:absolute;left:calc(var(--u)*29);top:calc(var(--u)*265);width:calc(var(--u)*190);height:calc(var(--u)*19);z-index:4;display:flex;align-items:center;gap:calc(var(--u)*4);background:rgba(8,9,12,.78);border:1px solid rgba(159,210,220,.35);padding:0 calc(var(--u)*2) 0 calc(var(--u)*5);font:400 calc(var(--u)*5.2) var(--mono);color:#e8eaee;backdrop-filter:blur(4px)}
+.cabox code{flex:1}
+.cabox button[hidden],.cabox a[hidden]{display:none}
 .cabox[hidden]{display:none}
 .cabox .calab{color:#9fd2dc;white-space:nowrap}
 .cabox code{font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .cabox button,.cabox a{font:inherit;background:#ecebe6;color:#111;border:0;padding:calc(var(--u)*1.6) calc(var(--u)*4);cursor:pointer;white-space:nowrap;text-decoration:none}
 .cabox a{background:#14171e;color:#fff;border:1px solid #2a2f3a}
 .cabox button:hover{background:#fff}
-@media (max-width:760px){.cabox{left:calc(var(--u)*24);top:calc(var(--u)*252);max-width:calc(100% - var(--u)*48);font-size:calc(var(--u)*8.4);gap:calc(var(--u)*5);padding:calc(var(--u)*5)}}
+@media (max-width:760px){.cabox{left:calc(var(--u)*24);top:calc(var(--u)*250);width:calc(var(--u)*308);height:calc(var(--u)*30);font-size:calc(var(--u)*8.2);gap:calc(var(--u)*5);padding:0 calc(var(--u)*3) 0 calc(var(--u)*7)}}
