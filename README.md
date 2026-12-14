@@ -18,22 +18,31 @@ npm run dev          # or: node scripts/serve.js
 
 It needs a server rather than `file://` because of ES modules and video.
 
+## Install
+
+```sh
+npm install -g ironpalm      # Node 20 or newer
+ironpalm help
+```
+
+Or without installing: `npx ironpalm init`. From a clone, `npm link` (or `node bin/ironpalm.js`) does the same.
+
 ## Use the gate
 
 ```sh
-node bin/ironpalm.js init                      # .ironpalm/ with the default slip, an owner key, sealed
-node bin/ironpalm.js check -- kubectl delete deploy api -n prod
-node bin/ironpalm.js run -- kubectl get pods -n prod
-node bin/ironpalm.js freeze 60                 # storm cone: reads only, slip can only tighten
-node bin/ironpalm.js thaw                      # break-glass with the owner key (logged)
-node bin/ironpalm.js anchor                    # sign the logbook head
-node bin/ironpalm.js anchor --chain            # ...and publish it to an EVM chain (IRONPALM_RPC_URL, IRONPALM_CHAIN_KEY)
-node bin/ironpalm.js verify --chain            # chain, anchors (also on-chain), break-glass signatures
-node bin/ironpalm.js export hashes.json        # hash-only copy, no command text
+ironpalm init                      # .ironpalm/ with the default slip, an owner key, sealed
+ironpalm check -- kubectl delete deploy api -n prod
+ironpalm run -- kubectl get pods -n prod
+ironpalm freeze 1h                 # storm cone: reads only, slip can only tighten (90, 30m, 2h, 1h30m)
+ironpalm thaw                      # break-glass with the owner key (logged)
+ironpalm anchor                    # sign the logbook head
+ironpalm anchor --chain            # ...and publish it to an EVM chain (IRONPALM_RPC_URL, IRONPALM_CHAIN_KEY)
+ironpalm verify --chain            # chain, anchors (also on-chain), break-glass signatures
+ironpalm export hashes.json        # hash-only copy, no command text
 ```
 
-`npm link` (or `npm i -g .`) puts `ironpalm` on your PATH. Keep the owner key (`~/.ironpalm-owner/`) away from
-the agent.
+Keep the owner key (`~/.ironpalm-owner/`) away from the agent. `init` never overwrites an existing owner key
+unless you pass `--force-key`.
 
 ### Agents over MCP
 
