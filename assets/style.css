@@ -501,3 +501,8 @@ legend,.hint,.cap small,.score span{color:#8a8f99}
 /* demo video: smaller and centred so it is easy to watch */
 .demov{max-width:880px;margin-left:auto;margin-right:auto;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 @media (max-width:960px){.demov{max-width:none;margin-left:calc(var(--u)*14);margin-right:calc(var(--u)*14)}}
+/* nav: room for GitHub, npm and X icons; npm mark is wide */
+@media (min-width:761px){.links{left:calc(var(--u)*322);gap:calc(var(--u)*10)}}
+.links a.xl.npm svg{width:calc(var(--u)*13);height:calc(var(--u)*5.4)}
+.xfoot.npm svg{width:calc(var(--u)*13);height:calc(var(--u)*5.4)}
+@media (max-width:760px){.xfoot.npm svg{width:calc(var(--u)*22);height:calc(var(--u)*9)}}
