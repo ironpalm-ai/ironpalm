@@ -165,3 +165,14 @@ createInterface({ input: process.stdin }).on("line", (l) => { const m = JSON.par
     assert.match(unk.result.content[0].text, /default-deny/);
   } finally { s.close(); }
 });
+
+test("init never overwrites an existing owner key unless asked", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "ironpalm-key-"));
+  const keyPath = join(dir, "owner.jwk");
+  await new Gate(join(dir, "a")).init({ keyPath });
+  const before = await readFile(keyPath, "utf8");
+  await assert.rejects(new Gate(join(dir, "b")).init({ keyPath }), /owner key already exists/);
+  assert.equal(await readFile(keyPath, "utf8"), before, "the first gate's key is untouched");
+  await new Gate(join(dir, "c")).init({ keyPath, forceKey: true });
+  assert.notEqual(await readFile(keyPath, "utf8"), before, "--force-key replaces it");
+});

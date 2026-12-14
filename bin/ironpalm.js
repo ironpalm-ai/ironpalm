@@ -7,10 +7,11 @@ import { serveGate, proxy } from "../lib/mcp.js";
 const HELP = `ironpalm: a tighten-only gate for AI agents that touch production
 
 Owner (keep the owner key away from the agent):
-  ironpalm init [--vessel NAME] [--key PATH] [--no-key] [--force]
+  ironpalm init [--vessel NAME] [--key PATH] [--no-key] [--force] [--force-key]
                                  create .ironpalm/ with the default slip, an owner key, and seal it
+                                 (an existing owner key is never overwritten without --force-key)
   ironpalm seal                    seal .ironpalm/slip.json (during a freeze it may only tighten)
-  ironpalm freeze MINUTES          hoist the storm cone: only reads pass, the slip can only tighten
+  ironpalm freeze DURATION         hoist the storm cone (90, 90m, 2h, 1h30m): only reads pass, the slip can only tighten
   ironpalm thaw [--key PATH]       break-glass: end the freeze early with the owner key (logged; ends cover)
   ironpalm anchor [--key PATH] [--chain [--rpc URL]]
                                  sign the head of the logbook with the owner key; --chain also publishes
@@ -38,19 +39,26 @@ const rest = () => { const i = argv.indexOf("--"); return (i >= 0 ? argv.slice(i
 const gate = new Gate();
 const when = (t) => new Date(t).toLocaleString();
 const say = (s) => process.stdout.write(s + "\n");
+// "90", "90m", "2h" or "1h30m" -> minutes (NaN when it can't be read, which freeze() refuses)
+const minutesOf = (s) => {
+  const t = String(s ?? "").trim().toLowerCase();
+  if (/^\d+(\.\d+)?$/.test(t)) return Number(t);
+  const m = t.match(/^(?:(\d+)h)?(?:(\d+)m)?$/);
+  return m && (m[1] || m[2]) ? Number(m[1] || 0) * 60 + Number(m[2] || 0) : NaN;
+};
 
 try {
   switch (cmd) {
     case "init": {
-      const vessel = opt("--vessel") || "agent-ops", key = opt("--key"), noKey = flag("--no-key"), force = flag("--force");
-      const r = await gate.init({ vessel, keyPath: key, withKey: !noKey, force });
+      const vessel = opt("--vessel") || "agent-ops", key = opt("--key"), noKey = flag("--no-key"), forceKey = flag("--force-key"), force = flag("--force");
+      const r = await gate.init({ vessel, keyPath: key, withKey: !noKey, force, forceKey });
       say(`Gate created in ${gate.home} for vessel "${vessel}".`);
       say(r.keyPath ? `Owner key: ${r.keyPath}\n  Keep it where the agent can't read it. It ends freezes early and signs anchors.` : "No owner key: freezes end only when their time runs out.");
       say(`Edit ${gate.f.slip}, then run \`ironpalm seal\`.`);
       break;
     }
     case "seal": { const r = await gate.seal(); say(r.unchanged ? `Nothing changed; seal #${r.seal.slice(0, 8)} stays in force.` : `Sealed #${r.seal.slice(0, 8)}. This slip is now enforced.`); break; }
-    case "freeze": { const r = await gate.freeze(Number(argv[0])); say(`Storm cone up until ${when(r.until)}. Only reads pass and the slip can only tighten.`); break; }
+    case "freeze": { const r = await gate.freeze(minutesOf(argv[0])); say(`Storm cone up until ${when(r.until)}. Only reads pass and the slip can only tighten.`); break; }
     case "thaw": { await gate.thaw(opt("--key")); say("Freeze ended early with the owner key. It is in the logbook, and cover ends for this window."); break; }
     case "anchor": {
       const key = opt("--key"), rpc = opt("--rpc"), onChain = flag("--chain");

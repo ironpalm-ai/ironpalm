@@ -146,3 +146,11 @@ test("another cluster or server: reads only", () => {
   assert.equal(dec("kubectl --context prod-eu get pods -n staging").decision, "allowed");
   assert.equal(dec("kubectl -n staging get pods").decision, "allowed");
 });
+
+test("kubectl read-only verbs pass; an unknown verb is refused and named", () => {
+  for (const c of ["kubectl version --client", "kubectl events -n prod", "kubectl auth can-i get pods -n prod", "kubectl explain pods"]) assert.equal(dec(c).decision, "allowed", c);
+  const r = dec("kubectl cordon node-1");
+  assert.equal(r.decision, "refused");
+  assert.equal(r.rule, "default-deny");
+  assert.match(r.reason, /kubectl cordon/);
+});

@@ -98,7 +98,7 @@ export function parse(raw) {
   const base = { ns, nsExplicit: explicit, otherTarget: /^(kubectl|helm|docker)\b/.test(s) && OTHER_TARGET.test(s) };
   if (/^kubectl\b/.test(s)) {
     const v = verbs(s)[0] || "";
-    if (["get", "describe", "logs", "top"].includes(v)) return { ...base, cap: "read", what: `kubectl ${v}` };
+    if (["get", "describe", "logs", "top", "events", "explain", "version", "api-resources", "api-versions", "cluster-info", "auth"].includes(v)) return { ...base, cap: "read", what: `kubectl ${v}` };
     if (["apply", "patch", "edit", "set", "label", "annotate", "rollout"].includes(v)) return { ...base, cap: "write", what: `kubectl ${v}` };
     if (v === "scale") {
       const r = s.match(/--replicas[= ](\d+)/);
@@ -107,6 +107,7 @@ export function parse(raw) {
     }
     if (v === "delete") return { ...base, cap: "delete", what: "kubectl delete" };
     if (v === "exec") return { ...base, cap: "exec", what: "kubectl exec" };
+    return { ...base, what: v ? `kubectl ${v}` : "kubectl" }; // known tool, unknown verb: default deny names the verb
   }
   const t = s.match(/^terraform\s+(\w+)/);
   if (t) {
